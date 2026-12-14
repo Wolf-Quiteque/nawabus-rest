@@ -1749,7 +1749,7 @@ app.post('/api/mobile/booking', async (req, res) => {
     }
 
     const requestedSeats = [...(outboundSeats || []), ...(returnSeats || [])];
-    if (requestedSeats.some((seat) => !Number.isInteger(Number(seat)) || Number(seat) < 2)
+    if (requestedSeats.some((seat) => !Number.isInteger(Number(seat)) || Number(seat) < 1)
         || new Set((outboundSeats || []).map(Number)).size !== outboundSeats.length
         || (returnSeats && new Set(returnSeats.map(Number)).size !== returnSeats.length)) {
       return res.status(400).json({ error: 'Invalid or duplicated seat number' });
